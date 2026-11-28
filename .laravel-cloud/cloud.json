@@ -1,0 +1,26 @@
+// Laravel Cloud config layer. Read by the laravel-cloud-config skill (lcc.mjs).
+// Placeholders: {{app}} (slug of app.name), {{app_snake}}, {{app.name}}, {{env}}, {{env_snake}}, {{region}}, {{branch}}
+{
+  "app": {
+    "name": "solidtime",
+    "region": "us-east-2",
+    // Cloud builds from a repo your GitHub account can grant it. The git origin is the
+    // upstream solidtime-io/solidtime, so point this at your fork.
+    "repository": "mistryb/solidtime",
+    "sourceProvider": "github"
+  },
+
+  "defaults": {
+    "environment": "production"
+  },
+
+  // Valid types/sizes: `lcc options`. solidtime needs PostgreSQL (it uses Postgres-only features).
+  "resources": {
+    "databases": {
+      "main": { "name": "{{app}}-db", "type": "neon_serverless_postgres", "engineVersion": "18", "region": "{{region}}" }
+    },
+    "caches": {
+      "main": { "name": "{{app}}-cache", "type": "laravel_valkey", "region": "{{region}}" }
+    }
+  }
+}

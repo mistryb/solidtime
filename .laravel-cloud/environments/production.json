@@ -1,0 +1,54 @@
+// One file per Cloud environment. The file name is the environment name.
+{
+  "branch": "laravel-cloud",
+
+  "build": "@scripts/build.sh",
+  "deploy": "@scripts/deploy.sh",
+
+  "database": { "cluster": "main", "schema": "{{app_snake}}" },
+  "cache": "main",
+
+  // One instance runs the web server (Octane/FrankenPHP, as in solidtime's own Docker image),
+  // the scheduler and one queue worker.
+  "instances": {
+    "web": {
+      "size": "flex-1gb",
+      "replicas": 1,
+      "scheduler": true,
+      "octane": true,
+      "processes": [
+        { "connection": "redis", "queue": "default", "processes": 1, "tries": 3, "timeout": 90 }
+      ]
+    }
+  },
+
+  "domains": [],                    // e.g. ["time.example.com"]; DNS records show in `lcc status`
+
+  "varsFile": "env/production.env",
+  "variables": {
+    "APP_KEY": "${APP_KEY}",
+    // OAuth signing keys. The filesystem is rebuilt on every deploy, so they can't live in storage/.
+    "PASSPORT_PRIVATE_KEY": "${PASSPORT_PRIVATE_KEY}",
+    "PASSPORT_PUBLIC_KEY": "${PASSPORT_PUBLIC_KEY}",
+    // Comma-separated emails that may open the /admin panel.
+    "SUPER_ADMINS": "${SUPER_ADMINS:-}"
+  },
+
+  "prune": {
+    "variables": false,
+    "instances": false,
+    "processes": false,
+    "domains": false,
+    "ignore": []
+  },
+
+  "release": {
+    "trigger": "auto",
+    "requireClean": true,
+    "requirePushed": true,
+    "confirmMigrations": true,
+    "smoke": ["/health-check/up", { "path": "/login", "status": [200] }],
+    "postDeploy": [],
+    "timeoutMinutes": 30
+  }
+}

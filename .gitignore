@@ -46,3 +46,6 @@ yarn-error.log
 /config/composer
 /config/psysh
 /AGENTS.md
+# Laravel Cloud config secrets (lcc)
+/.laravel-cloud/secrets*.env
+/.cloud-token
