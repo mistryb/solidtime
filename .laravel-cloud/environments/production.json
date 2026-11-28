@@ -11,7 +11,7 @@
   // One instance runs the web server (Octane/FrankenPHP, as in solidtime's own Docker image),
   // the scheduler and one queue worker.
   "instances": {
-    "web": {
+    "App": {
       "size": "flex-1gb",
       "replicas": 1,
       "scheduler": true,

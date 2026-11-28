@@ -20,7 +20,7 @@
       "main": { "name": "{{app}}-db", "type": "neon_serverless_postgres", "engineVersion": "18", "region": "{{region}}" }
     },
     "caches": {
-      "main": { "name": "{{app}}-cache", "type": "laravel_valkey", "region": "{{region}}" }
+      "main": { "name": "{{app}}-cache", "type": "laravel_valkey", "size": "valkey-flex-250mb", "autoUpgrade": false, "public": false, "evictionPolicy": "noeviction", "region": "{{region}}" }
     }
   }
 }
