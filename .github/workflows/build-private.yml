@@ -107,7 +107,7 @@ jobs:
           working_dir: "extensions/Billing"
           command: install
           only_args: --no-dev --no-ansi --no-interaction --prefer-dist --ignore-platform-reqs --classmap-authoritative
-          php_version: 8.3
+          php_version: 8.5
 
       - name: "Install npm dependencies in billing extension"
         run: cd extensions/Billing && npm ci
@@ -126,7 +126,7 @@ jobs:
           working_dir: "extensions/Services"
           command: install
           only_args: --no-dev --no-ansi --no-interaction --prefer-dist --ignore-platform-reqs --classmap-authoritative
-          php_version: 8.3
+          php_version: 8.5
 
       - name: "Install npm dependencies in services extension"
         run: cd extensions/Services && npm ci
@@ -145,7 +145,7 @@ jobs:
           working_dir: "extensions/Invoicing"
           command: install
           only_args: --no-dev --no-ansi --no-interaction --prefer-dist --ignore-platform-reqs --classmap-authoritative
-          php_version: 8.3
+          php_version: 8.5
 
       - name: "Install npm dependencies in invoicing extension"
         run: cd extensions/Invoicing && npm ci
@@ -164,7 +164,7 @@ jobs:
           working_dir: "extensions/Auditing"
           command: install
           only_args: --no-dev --no-ansi --no-interaction --prefer-dist --ignore-platform-reqs --classmap-authoritative
-          php_version: 8.3
+          php_version: 8.5
 
       - name: "Install npm dependencies in auditing extension"
         run: cd extensions/Auditing && npm ci
@@ -183,12 +183,12 @@ jobs:
           working_dir: "extensions/SSO"
           command: install
           only_args: --no-dev --no-ansi --no-interaction --prefer-dist --ignore-platform-reqs --classmap-authoritative
-          php_version: 8.3
+          php_version: 8.5
 
       - name: "Setup PHP with PECL extension"
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           extensions: mbstring, dom, fileinfo, pgsql
 
       - name: "Install dependencies"
@@ -197,7 +197,7 @@ jobs:
         with:
           command: install
           only_args: --no-dev --no-ansi --no-interaction --prefer-dist --ignore-platform-reqs --classmap-authoritative
-          php_version: 8.3
+          php_version: 8.5
 
       - name: "Activate billing extension"
         run: php artisan module:enable Billing

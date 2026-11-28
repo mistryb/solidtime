@@ -1,11 +1,11 @@
 services:
     laravel.test:
         build:
-            context: ./docker/local/8.3
+            context: ./docker/local/8.5
             dockerfile: Dockerfile
             args:
                 WWWGROUP: '${WWWGROUP}'
-        image: sail-8.3/app
+        image: sail-8.5/app
         labels:
             - "traefik.enable=true"
             - "traefik.docker.network=${NETWORK_NAME}"
