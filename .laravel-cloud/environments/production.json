@@ -8,14 +8,14 @@
   "database": { "cluster": "main", "schema": "{{app_snake}}" },
   "cache": "main",
 
-  // One instance runs the web server (Octane/FrankenPHP, as in solidtime's own Docker image),
+  // One instance runs the web server (standard PHP; Octane crashed on startup on Cloud, see notes),
   // the scheduler and one queue worker.
   "instances": {
     "App": {
       "size": "flex-1gb",
       "replicas": 1,
       "scheduler": true,
-      "octane": true,
+      "octane": false,
       "processes": [
         { "connection": "redis", "queue": "default", "processes": 1, "tries": 3, "timeout": 90 }
       ]
