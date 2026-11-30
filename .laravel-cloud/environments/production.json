@@ -22,7 +22,7 @@
     }
   },
 
-  "domains": [],                    // e.g. ["time.example.com"]; DNS records show in `lcc status`
+  "domains": ["time.shashushi.com"],
 
   "varsFile": "env/production.env",
   "variables": {
