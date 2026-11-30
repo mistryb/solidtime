@@ -16,8 +16,17 @@ async function getExportedModulesArrayAttributes(modulesPath, attribute) {
     const moduleStatusesPath = path.join(__dirname, 'modules_statuses.json');
 
     try {
-        // Read module_statuses.json
-        const moduleStatusesContent = await fs.readFile(moduleStatusesPath, 'utf-8');
+        // Read module_statuses.json. It's gitignored and only exists once an extension is
+        // installed, so a missing file means no modules are enabled.
+        const moduleStatusesContent = await fs.readFile(moduleStatusesPath, 'utf-8').catch((error) => {
+            if (error.code === 'ENOENT') {
+                return null;
+            }
+            throw error;
+        });
+        if (moduleStatusesContent === null) {
+            return result;
+        }
         const moduleStatuses = JSON.parse(moduleStatusesContent);
 
         // Read module directories

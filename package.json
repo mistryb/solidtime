@@ -90,5 +90,9 @@
         "vite-plugin-checker": {
             "vue-tsc": "$vue-tsc"
         }
+    },
+    "allowScripts": {
+        "esbuild": true,
+        "vue-demi": true
     }
 }
