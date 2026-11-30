@@ -1,6 +1,6 @@
 // One file per Cloud environment. The file name is the environment name.
 {
-  "branch": "laravel-cloud",
+  "branch": "main",
 
   "build": "@scripts/build.sh",
   "deploy": "@scripts/deploy.sh",
