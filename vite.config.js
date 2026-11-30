@@ -13,6 +13,8 @@ async function getConfig() {
         base: './',
         build: {
             sourcemap: true, // Source map generation must be turned on
+            // The app and reporting bundles are ~550 kB; warn only well above that.
+            chunkSizeWarningLimit: 1024,
         },
         plugins: [
             laravel({
